@@ -1,0 +1,40 @@
+# 1. Instala venv si no lo tienes
+apt install python3-venv -y
+
+# 2. Crea un entorno virtual dentro del proyecto
+python3 -m venv .venv
+
+# 3. Activa el entorno virtual
+source .venv/bin/activate
+
+# 4. Verifica que estás dentro (debe mostrar (.venv) al inicio del prompt)
+which python
+which pip
+
+# 5. Instala tus dependencias dentro del entorno aislado
+pip install -r requirement.txt
+
+deactivate
+
+
+#Instalar Cuda GPU
+sudo apt update
+sudo apt install nvidia-driver-535 -y
+sudo reboot
+nvidia-smi
+
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+pip install mxnet-cu120
+python -c "import mxnet as mx; print(mx.context.num_gpus())"
+
+
+
+#Verificar instalacion
+python -c "
+import torch, cv2, mxnet as mx, sklearn, numpy;
+print('✅ PyTorch:', torch.__version__, '| CUDA:', torch.cuda.is_available());
+print('✅ OpenCV:', cv2.__version__);
+print('✅ MXNet:', mx.__version__);
+print('✅ scikit-learn:', sklearn.__version__);
+print('✅ NumPy:', numpy.__version__);
+"
